@@ -329,6 +329,30 @@ PROJEKTY = [
 ]
 
 
+# ---------------------------------------------------------------- ruční zadání
+def nacti_rucni_csv(projekt):
+    """docs/data/rucne/<projekt>.csv – první řádek: datum;RRRR-MM-DD, pak záhlaví a jeden řádek na byt.
+    Oddělovač středník, desetinná čárka i tečka (jde uložit z Excelu jako CSV)."""
+    path = os.path.join(DATA, "rucne", projekt + ".csv")
+    if not os.path.exists(path):
+        return None, []
+    with open(path, encoding="utf-8-sig") as f:
+        radky = [r for r in csv.reader(f, delimiter=";") if any(x.strip() for x in r)]
+    datum = radky[0][1].strip() if radky and radky[0][0].strip().lower() == "datum" else None
+    hl = [h.strip().lower() for h in radky[1]] if datum else [h.strip().lower() for h in radky[0]]
+    out = []
+    for r in radky[2 if datum else 1:]:
+        g = dict(zip(hl, [x.strip() for x in r]))
+        if not g.get("kod"):
+            continue
+        u = unit(projekt, g["kod"], g.get("dispozice"), num(g.get("plocha_web") or g.get("plocha_cpp")),
+                 g.get("venkovni") or None, None, None, g.get("stav", ""), price(g.get("cena")))
+        u["plocha_cpp"] = num(g.get("plocha_cpp"))
+        u["zdroj"] = "ručně"
+        out.append(u)
+    return datum, out
+
+
 # ---------------------------------------------------------------- souhrny a historie
 def souhrn(units):
     """Ukazatele z listu Analýza, po projektech a dispozicích."""
@@ -373,6 +397,11 @@ def main():
                 stare[(u["projekt"], u["kod"])] = u
 
     units, beh, projekty_meta = [], {}, []
+    excel_units = {}
+    ex_path = os.path.join(DATA, "excel_units.json")
+    if os.path.exists(ex_path):
+        with open(ex_path, encoding="utf-8") as f:
+            excel_units = json.load(f)
     for nazev, vlastni, typ_plochy, fn in PROJEKTY:
         projekty_meta.append({"nazev": nazev, "vlastni": vlastni, "typ_plochy": typ_plochy})
         try:
@@ -381,8 +410,18 @@ def main():
                 raise RuntimeError("web nevrátil žádné jednotky – nejspíš se změnila struktura stránky")
             beh[nazev] = {"ok": True, "jednotek": len(r), "volnych": sum(1 for u in r if u["stav"] == "volný")}
         except Exception as e:  # jeden rozbitý web nesmí shodit ostatní
-            r = [u for (p, _), u in stare.items() if p == nazev]  # ponech včerejší data
+            r = [u for (p, _), u in stare.items() if p == nazev and u.get("zdroj") not in ("excel", "ručně")]  # ponech včerejší data
             beh[nazev] = {"ok": False, "chyba": str(e)[:300], "pouzita_stara_data": len(r)}
+            rucne_datum, rucne = nacti_rucni_csv(nazev)
+            if rucne:  # ručně zapsané hodnoty (docs/data/rucne/<projekt>.csv)
+                r = rucne
+                beh[nazev]["rucni_data_k"] = rucne_datum
+                projekty_meta[-1]["rucni"] = rucne_datum
+            elif not r:  # web ještě nikdy nevyšel -> náhradní data z Excelu
+                r = [dict(u) for u in excel_units.get("units", []) if u["projekt"] == nazev]
+                if r:
+                    beh[nazev]["nahradni_data_excel_k"] = excel_units.get("datum")
+                    projekty_meta[-1]["rucni"] = excel_units.get("datum")
         for u in r:
             o = stare.get((nazev, u["kod"]))
             u["prvni_vyskyt"] = o.get("prvni_vyskyt", dnes) if o else dnes
