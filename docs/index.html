@@ -67,6 +67,7 @@ const pct=v=>v==null||isNaN(v)?"–":fmt(v*100,0)+" %";
 const sgn=(v,f=fmt)=>v==null||isNaN(v)?"–":`<span class="${v>0?"pos":v<0?"neg":""}">${v>0?"+":""}${f(v)}</span>`;
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const area=u=>u.plocha_cpp||u.plocha;
+const dif=(a,b)=>a==null||b==null||isNaN(a)||isNaN(b)?null:a-b;
 
 async function load(){
   const g=async(f,t)=>{try{const r=await fetch("data/"+f+"?v="+Date.now());if(!r.ok)throw 0;return t?r.text():r.json()}catch(e){return null}};
@@ -107,11 +108,11 @@ function vPrehled(){
   const e=stats(ext());
   const k=`<div class="kpis"><div class="kpi"><span>${esc(S.ref)} – Ø Kč/m² volné</span><b>${fmt(ref.czkm2)}</b></div>
    <div class="kpi"><span>Konkurence – Ø Kč/m² volné</span><b>${fmt(e.czkm2)}</b></div>
-   <div class="kpi"><span>Rozdíl reference proti trhu</span><b>${sgn(ref.czkm2-e.czkm2)}</b></div>
+   <div class="kpi"><span>Rozdíl reference proti trhu</span><b>${sgn(dif(ref.czkm2,e.czkm2))}</b></div>
    <div class="kpi"><span>Volné byty konkurence</span><b>${fmt(e.volne)}</b></div></div>`;
-  const tr=r=>`<tr class="${r.own?"own":""}"><td>${pName(r.p)}</td><td>${fmt(r.s.pocet)}</td><td>${fmt(r.s.prodano)}</td><td>${pct(r.s.pctProd)}</td><td>${fmt(r.s.volne)}</td><td>${fmt(r.s.czkm2)}</td><td>${r.p===S.ref?"":sgn(r.s.czkm2-ref.czkm2)}</td><td>${fmt(r.s.m2vol,1)}</td><td>${mil(r.s.czkbyt)}</td></tr>`;
+  const tr=r=>`<tr class="${r.own?"own":""}"><td>${pName(r.p)}</td><td>${fmt(r.s.pocet)}</td><td>${fmt(r.s.prodano)}</td><td>${pct(r.s.pctProd)}</td><td>${fmt(r.s.volne)}</td><td>${fmt(r.s.czkm2)}</td><td>${r.p===S.ref?"":sgn(dif(r.s.czkm2,ref.czkm2))}</td><td>${fmt(r.s.m2vol,1)}</td><td>${mil(r.s.czkbyt)}</td></tr>`;
   return `<div class="bar">${refSel()}</div>${k}<div class="card tw"><table><thead><tr><th>Projekt</th><th>Bytů</th><th>Prodáno</th><th>%</th><th>Volné</th><th>Kč/m² volné</th><th>Δ proti ref.</th><th>m²/byt volné</th><th>Kč/byt volné</th></tr></thead><tbody>${rows.map(tr).join("")}
-  <tr class="tot"><td>CELKEM externí</td><td>${fmt(e.pocet)}</td><td>${fmt(e.prodano)}</td><td>${pct(e.pctProd)}</td><td>${fmt(e.volne)}</td><td>${fmt(e.czkm2)}</td><td>${sgn(e.czkm2-ref.czkm2)}</td><td>${fmt(e.m2vol,1)}</td><td>${mil(e.czkbyt)}</td></tr></tbody></table>
+  <tr class="tot"><td>CELKEM externí</td><td>${fmt(e.pocet)}</td><td>${fmt(e.prodano)}</td><td>${pct(e.pctProd)}</td><td>${fmt(e.volne)}</td><td>${fmt(e.czkm2)}</td><td>${sgn(dif(e.czkm2,ref.czkm2))}</td><td>${fmt(e.m2vol,1)}</td><td>${mil(e.czkbyt)}</td></tr></tbody></table>
   <div class="note">„Prodáno“ = vše, co není volné (včetně rezervací), stejně jako v Excelu. Kč/m² se počítá z ČPP, kde je známá, jinak z plochy uvedené na webu (štítek u projektu). Ceny s DPH podle webu.</div></div>`}
 
 const METR={czkm2:["Kč/m² (volné)",s=>s.czkm2,fmt],czkbyt:["Kč/byt (volné)",s=>s.czkbyt,mil],m2vol:["m²/byt (volné)",s=>s.m2vol,v=>fmt(v,1)],m2all:["m²/byt (všechny)",s=>s.m2all,v=>fmt(v,1)],
@@ -121,7 +122,7 @@ function vDispozice(){
   const m=ls("metr")||"czkm2",diff=ls("diff")==="1";const [nm,f,fm]=METR[m];
   const val=(units,tot)=>f(stats(units),tot);
   const refT=stats(byP(S.ref));const refV=d=>d==="tot"?val(byP(S.ref),refT):val(byPD(S.ref,d),refT);
-  const cell=(v,d)=>{if(!diff)return fm(v);if(v==null)return "–";const r=refV(d);return r==null?"–":sgn(v-r,fm)};
+  const cell=(v,d)=>{if(!diff)return fm(v);const x=dif(v,refV(d));return x==null?"–":sgn(x,fm)};
   const row=(name,units,own,isRef)=>{const t=stats(units);return `<tr class="${own?"own":""}"><td>${name}</td>${DISP.map(d=>`<td>${diff&&isRef?fm(val(units.filter(u=>u.dispozice===d),t)):cell(val(units.filter(u=>u.dispozice===d),t),d)}</td>`).join("")}<td>${diff&&isRef?fm(val(units,t)):cell(val(units,t),"tot")}</td></tr>`};
   return `<div class="bar"><label>Ukazatel<select onchange="ls('metr',this.value);render()">${Object.entries(METR).map(([k,v])=>`<option value="${k}" ${k===m?"selected":""}>${v[0]}</option>`).join("")}</select></label>
   <label>Zobrazení<select onchange="ls('diff',this.value);render()"><option value="0">hodnoty</option><option value="1" ${diff?"selected":""}>rozdíl proti referenci</option></select></label>${refSel()}</div>
