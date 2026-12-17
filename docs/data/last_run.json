@@ -1,0 +1,55 @@
+{
+ "cas": "2026-12-17T09:34+00:00",
+ "projekty": {
+  "Petruškova": {
+   "ok": true,
+   "jednotek": 47,
+   "volnych": 19
+  },
+  "Kořeny Ostravice": {
+   "ok": true,
+   "jednotek": 47,
+   "volnych": 33
+  },
+  "Nová Karolina 2 – etapa C": {
+   "ok": true,
+   "jednotek": 127,
+   "volnych": 28
+  },
+  "Nová Výstavní": {
+   "ok": false,
+   "chyba": "423 Client Error: Locked for url: https://www.novavystavni.cz/nabidka/",
+   "pouzita_stara_data": 0
+  },
+  "Rezidence Stodolní": {
+   "ok": true,
+   "jednotek": 138,
+   "volnych": 12
+  },
+  "Rezidence Biskupská": {
+   "ok": false,
+   "chyba": "HTTPSConnectionPool(host='biskupska.cz', port=443): Max retries exceeded with url: /vybrat-byt/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='biskupska.cz', port=443) at 0x7dd4fcc24110>, 'Connection to biskupska.cz timed out. (connect timeout=40)'))",
+   "pouzita_stara_data": 0
+  },
+  "Nová Polom": {
+   "ok": false,
+   "chyba": "HTTPSConnectionPool(host='www.novapolom.cz', port=443): Max retries exceeded with url: /prehled-vsech-bytu/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.novapolom.cz', port=443) at 0x7dd4fcc26ba0>, 'Connection to www.novapolom.cz timed out. (connect timeout=40)'))",
+   "pouzita_stara_data": 0
+  },
+  "Rezidence Foerstrova": {
+   "ok": true,
+   "jednotek": 24,
+   "volnych": 14
+  },
+  "Rezidence Wilczek": {
+   "ok": true,
+   "jednotek": 114,
+   "volnych": 54
+  },
+  "Mrakodrap Ostrava": {
+   "ok": true,
+   "jednotek": 89,
+   "volnych": 49
+  }
+ }
+}
