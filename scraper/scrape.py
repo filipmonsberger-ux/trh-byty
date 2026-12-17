@@ -27,7 +27,7 @@ DISPOZICE = ["1+kk", "1,5+kk", "2+kk", "3+kk", "4+kk", "5+kk", "Ostatní"]
 def get(url):
     for pokus in range(3):
         try:
-            r = requests.get(url, headers=UA, timeout=40)
+            r = requests.get(url, headers=UA, timeout=(15, 40))
             r.raise_for_status()
             r.encoding = r.apparent_encoding if not r.encoding or r.encoding.lower() == "iso-8859-1" else r.encoding
             return r.text
@@ -323,7 +323,7 @@ PROJEKTY = [
     ("Rezidence Biskupská", False, "ČPP", lambda p: parse_biskupska(p, "https://biskupska.cz/vybrat-byt/")),
     ("Nová Polom", False, "HPP", lambda p: parse_tabulka(p, "https://www.novapolom.cz/prehled-vsech-bytu/", TAB_STD)),
     ("Rezidence Foerstrova", False, "HPP", lambda p: parse_tabulka(
-        p, "https://www.rezidencefoerstrova.cz/vyber-bytu/", {**TAB_STD, "balkon": ["balkon/terasa"]})),
+        p, "https://www.rezidencefoerstrova.cz/vyber-bytu/", {**TAB_STD, "balkon": ["balkon"]})),
     ("Rezidence Wilczek", False, "ČPP", lambda p: parse_offerrow(p, "https://rezidencewilczek.cz/nabidka/", strankovani=True)),
     ("Mrakodrap Ostrava", False, "HPP", lambda p: parse_mrakodrap(p, "https://www.mrakodrapostrava.cz/navigator")),
 ]
