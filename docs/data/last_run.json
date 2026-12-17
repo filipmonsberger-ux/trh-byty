@@ -1,5 +1,5 @@
 {
- "cas": "2026-12-17T09:39+00:00",
+ "cas": "2026-12-17T10:03+00:00",
  "projekty": {
   "Petruškova": {
    "ok": true,
@@ -17,9 +17,9 @@
    "volnych": 28
   },
   "Nová Výstavní": {
-   "ok": false,
-   "chyba": "423 Client Error: Locked for url: https://www.novavystavni.cz/nabidka/",
-   "pouzita_stara_data": 0
+   "ok": true,
+   "jednotek": 173,
+   "volnych": 58
   },
   "Rezidence Stodolní": {
    "ok": true,
@@ -27,14 +27,15 @@
    "volnych": 12
   },
   "Rezidence Biskupská": {
-   "ok": false,
-   "chyba": "HTTPSConnectionPool(host='biskupska.cz', port=443): Max retries exceeded with url: /vybrat-byt/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='biskupska.cz', port=443) at 0x708978c95880>, 'Connection to biskupska.cz timed out. (connect timeout=15)'))",
-   "pouzita_stara_data": 0
+   "ok": true,
+   "jednotek": 63,
+   "volnych": 18
   },
   "Nová Polom": {
    "ok": false,
    "chyba": "web nevrátil žádné jednotky – nejspíš se změnila struktura stránky",
-   "pouzita_stara_data": 0
+   "pouzita_stara_data": 0,
+   "rucni_data_k": "2026-10-31"
   },
   "Rezidence Foerstrova": {
    "ok": true,
