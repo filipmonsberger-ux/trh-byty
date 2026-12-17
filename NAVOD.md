@@ -41,6 +41,19 @@ Otevři adresu aplikace v telefonu.
 
 Když některý web změní strukturu, aplikace u projektu zobrazí štítek „web nenačten“ a použije data z předchozího dne. Oprava parseru se pak týká jen toho jednoho webu.
 
+## Ruční zápis webů, které nejdou načíst automaticky
+Nová Výstavní, Rezidence Biskupská a Nová Polom blokují stahování ze serverů GitHubu. Jejich hodnoty se zapisují ručně:
+1. Na GitHubu otevři `docs/data/rucne/` a v něm soubor projektu, například `Rezidence Biskupská.csv`.
+2. Klikni na ikonu tužky (Edit) a uprav první řádek `datum;RRRR-MM-DD` na datum, ke kterému hodnoty platí.
+3. Uprav řádky bytů. Sloupce: `kod;dispozice;plocha_cpp;plocha_web;stav;cena`
+   - stav: `volný`, `rezervace` nebo `prodáno`
+   - cena s DPH v Kč, bez mezer (u prodaných a rezervovaných nech prázdné)
+   - desetinná čárka i tečka jsou v pořádku
+4. Klikni na **Commit changes**. Hodnoty se projeví po nejbližším denním sběru, nebo hned po ručním spuštění (Actions → Run workflow).
+
+Soubor jde upravit i v Excelu: stáhni ho (Download), uprav, ulož jako **CSV UTF-8 (oddělený středníkem)** a nahraj zpět přes Add file → Upload files do stejné složky.
+Tabulky jsou předvyplněné hodnotami z Excelu „Analýza trhu ver. 3.3“ k 31. 10. 2026. V aplikaci mají projekty štítek „ruční“ s datem.
+
 **Nový projekt:** pošli Claudovi odkaz na ceník a on doplní parser do `scrape.py`.
 
 **MEET Středoškolská a AURA Plaza** nemají veřejný ceník. Jejich data z Excelu jsou ve složce `neverejne` mimo repozitář. Do aplikace se přidají, jen pokud je chceš mít ve veřejném repozitáři.
