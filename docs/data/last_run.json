@@ -1,5 +1,5 @@
 {
- "cas": "2026-12-17T10:03+00:00",
+ "cas": "2026-12-17T12:33+00:00",
  "projekty": {
   "Petruškova": {
    "ok": true,
@@ -25,6 +25,11 @@
    "ok": true,
    "jednotek": 138,
    "volnych": 12
+  },
+  "MEET Středoškolská": {
+   "ok": true,
+   "jednotek": 34,
+   "volnych": 23
   },
   "Rezidence Biskupská": {
    "ok": true,
