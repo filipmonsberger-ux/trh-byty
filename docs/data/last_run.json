@@ -1,5 +1,5 @@
 {
- "cas": "2026-12-17T09:34+00:00",
+ "cas": "2026-12-17T09:39+00:00",
  "projekty": {
   "Petruškova": {
    "ok": true,
@@ -28,12 +28,12 @@
   },
   "Rezidence Biskupská": {
    "ok": false,
-   "chyba": "HTTPSConnectionPool(host='biskupska.cz', port=443): Max retries exceeded with url: /vybrat-byt/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='biskupska.cz', port=443) at 0x7dd4fcc24110>, 'Connection to biskupska.cz timed out. (connect timeout=40)'))",
+   "chyba": "HTTPSConnectionPool(host='biskupska.cz', port=443): Max retries exceeded with url: /vybrat-byt/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='biskupska.cz', port=443) at 0x708978c95880>, 'Connection to biskupska.cz timed out. (connect timeout=15)'))",
    "pouzita_stara_data": 0
   },
   "Nová Polom": {
    "ok": false,
-   "chyba": "HTTPSConnectionPool(host='www.novapolom.cz', port=443): Max retries exceeded with url: /prehled-vsech-bytu/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.novapolom.cz', port=443) at 0x7dd4fcc26ba0>, 'Connection to www.novapolom.cz timed out. (connect timeout=40)'))",
+   "chyba": "web nevrátil žádné jednotky – nejspíš se změnila struktura stránky",
    "pouzita_stara_data": 0
   },
   "Rezidence Foerstrova": {

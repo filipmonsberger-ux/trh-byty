@@ -105,12 +105,12 @@
 "patro": 2,
 "dispozice": "1+kk",
 "dispozice_web": "1+kk PLUS",
-"plocha": null,
+"plocha": 41.7,
 "venkovni": null,
 "stav": "prodáno",
 "cena": null,
 "prvni_vyskyt": "2026-12-17",
-"plocha_cpp": null
+"plocha_cpp": 41.7
 },
 {
 "projekt": "Petruškova",
@@ -119,12 +119,12 @@
 "patro": 2,
 "dispozice": "1+kk",
 "dispozice_web": "1+kk",
-"plocha": null,
+"plocha": 32.4,
 "venkovni": null,
 "stav": "prodáno",
 "cena": null,
 "prvni_vyskyt": "2026-12-17",
-"plocha_cpp": null
+"plocha_cpp": 32.4
 },
 {
 "projekt": "Petruškova",
@@ -148,12 +148,12 @@
 "patro": 2,
 "dispozice": "2+kk",
 "dispozice_web": "2+kk",
-"plocha": null,
+"plocha": 47.2,
 "venkovni": null,
 "stav": "prodáno",
 "cena": null,
 "prvni_vyskyt": "2026-12-17",
-"plocha_cpp": null
+"plocha_cpp": 47.2
 },
 {
 "projekt": "Petruškova",
@@ -221,12 +221,12 @@
 "patro": 3,
 "dispozice": "2+kk",
 "dispozice_web": "2+kk",
-"plocha": null,
+"plocha": 48.2,
 "venkovni": null,
 "stav": "prodáno",
 "cena": null,
 "prvni_vyskyt": "2026-12-17",
-"plocha_cpp": null
+"plocha_cpp": 48.2
 },
 {
 "projekt": "Petruškova",
@@ -250,12 +250,12 @@
 "patro": 4,
 "dispozice": "1+kk",
 "dispozice_web": "1+kk PLUS",
-"plocha": null,
+"plocha": 40.6,
 "venkovni": null,
 "stav": "prodáno",
 "cena": null,
 "prvni_vyskyt": "2026-12-17",
-"plocha_cpp": null
+"plocha_cpp": 40.6
 },
 {
 "projekt": "Petruškova",
@@ -294,12 +294,12 @@
 "patro": 4,
 "dispozice": "1+kk",
 "dispozice_web": "1+kk",
-"plocha": null,
+"plocha": 32.5,
 "venkovni": null,
 "stav": "prodáno",
 "cena": null,
 "prvni_vyskyt": "2026-12-17",
-"plocha_cpp": null
+"plocha_cpp": 32.5
 },
 {
 "projekt": "Petruškova",
@@ -308,12 +308,12 @@
 "patro": 4,
 "dispozice": "2+kk",
 "dispozice_web": "2+kk",
-"plocha": null,
+"plocha": 48.1,
 "venkovni": null,
 "stav": "prodáno",
 "cena": null,
 "prvni_vyskyt": "2026-12-17",
-"plocha_cpp": null
+"plocha_cpp": 48.1
 },
 {
 "projekt": "Petruškova",
@@ -352,12 +352,12 @@
 "patro": 5,
 "dispozice": "4+kk",
 "dispozice_web": "4+kk",
-"plocha": null,
+"plocha": 100.3,
 "venkovni": null,
 "stav": "prodáno",
 "cena": null,
 "prvni_vyskyt": "2026-12-17",
-"plocha_cpp": null
+"plocha_cpp": 100.3
 },
 {
 "projekt": "Petruškova",
@@ -396,12 +396,12 @@
 "patro": 1,
 "dispozice": "2+kk",
 "dispozice_web": "2+kk",
-"plocha": null,
+"plocha": 47.2,
 "venkovni": null,
 "stav": "prodáno",
 "cena": null,
 "prvni_vyskyt": "2026-12-17",
-"plocha_cpp": null
+"plocha_cpp": 47.2
 },
 {
 "projekt": "Petruškova",
@@ -410,12 +410,12 @@
 "patro": 1,
 "dispozice": "2+kk",
 "dispozice_web": "2+kk",
-"plocha": null,
+"plocha": 52.3,
 "venkovni": null,
 "stav": "prodáno",
 "cena": null,
 "prvni_vyskyt": "2026-12-17",
-"plocha_cpp": null
+"plocha_cpp": 52.3
 },
 {
 "projekt": "Petruškova",
@@ -424,12 +424,12 @@
 "patro": 1,
 "dispozice": "1+kk",
 "dispozice_web": "1+kk",
-"plocha": null,
+"plocha": 35.1,
 "venkovni": null,
 "stav": "prodáno",
 "cena": null,
 "prvni_vyskyt": "2026-12-17",
-"plocha_cpp": null
+"plocha_cpp": 35.1
 },
 {
 "projekt": "Petruškova",
@@ -482,12 +482,12 @@
 "patro": 2,
 "dispozice": "2+kk",
 "dispozice_web": "2+kk",
-"plocha": null,
+"plocha": 45.0,
 "venkovni": null,
 "stav": "prodáno",
 "cena": null,
 "prvni_vyskyt": "2026-12-17",
-"plocha_cpp": null
+"plocha_cpp": 45.0
 },
 {
 "projekt": "Petruškova",
@@ -496,12 +496,12 @@
 "patro": 2,
 "dispozice": "2+kk",
 "dispozice_web": "2+kk",
-"plocha": null,
+"plocha": 52.8,
 "venkovni": null,
 "stav": "prodáno",
 "cena": null,
 "prvni_vyskyt": "2026-12-17",
-"plocha_cpp": null
+"plocha_cpp": 52.8
 },
 {
 "projekt": "Petruškova",
@@ -510,12 +510,12 @@
 "patro": 2,
 "dispozice": "1+kk",
 "dispozice_web": "1+kk",
-"plocha": null,
+"plocha": 35.1,
 "venkovni": null,
 "stav": "prodáno",
 "cena": null,
 "prvni_vyskyt": "2026-12-17",
-"plocha_cpp": null
+"plocha_cpp": 35.1
 },
 {
 "projekt": "Petruškova",
@@ -524,12 +524,12 @@
 "patro": 2,
 "dispozice": "3+kk",
 "dispozice_web": "3+kk",
-"plocha": null,
+"plocha": 83.8,
 "venkovni": null,
 "stav": "prodáno",
 "cena": null,
 "prvni_vyskyt": "2026-12-17",
-"plocha_cpp": null
+"plocha_cpp": 83.8
 },
 {
 "projekt": "Petruškova",
@@ -538,12 +538,12 @@
 "patro": 3,
 "dispozice": "1+kk",
 "dispozice_web": "1+kk PLUS",
-"plocha": null,
+"plocha": 39.6,
 "venkovni": null,
 "stav": "prodáno",
 "cena": null,
 "prvni_vyskyt": "2026-12-17",
-"plocha_cpp": null
+"plocha_cpp": 39.6
 },
 {
 "projekt": "Petruškova",
@@ -552,12 +552,12 @@
 "patro": 3,
 "dispozice": "2+kk",
 "dispozice_web": "2+kk",
-"plocha": null,
+"plocha": 51.4,
 "venkovni": null,
 "stav": "prodáno",
 "cena": null,
 "prvni_vyskyt": "2026-12-17",
-"plocha_cpp": null
+"plocha_cpp": 51.4
 },
 {
 "projekt": "Petruškova",
@@ -566,12 +566,12 @@
 "patro": 3,
 "dispozice": "2+kk",
 "dispozice_web": "2+kk",
-"plocha": null,
+"plocha": 45.0,
 "venkovni": null,
 "stav": "prodáno",
 "cena": null,
 "prvni_vyskyt": "2026-12-17",
-"plocha_cpp": null
+"plocha_cpp": 45.0
 },
 {
 "projekt": "Petruškova",
@@ -580,12 +580,12 @@
 "patro": 3,
 "dispozice": "2+kk",
 "dispozice_web": "2+kk",
-"plocha": null,
+"plocha": 52.8,
 "venkovni": null,
 "stav": "prodáno",
 "cena": null,
 "prvni_vyskyt": "2026-12-17",
-"plocha_cpp": null
+"plocha_cpp": 52.8
 },
 {
 "projekt": "Petruškova",
@@ -594,12 +594,12 @@
 "patro": 3,
 "dispozice": "1+kk",
 "dispozice_web": "1+kk",
-"plocha": null,
+"plocha": 35.1,
 "venkovni": null,
 "stav": "prodáno",
 "cena": null,
 "prvni_vyskyt": "2026-12-17",
-"plocha_cpp": null
+"plocha_cpp": 35.1
 },
 {
 "projekt": "Petruškova",
@@ -608,12 +608,12 @@
 "patro": 3,
 "dispozice": "3+kk",
 "dispozice_web": "3+kk",
-"plocha": null,
+"plocha": 83.8,
 "venkovni": null,
 "stav": "prodáno",
 "cena": null,
 "prvni_vyskyt": "2026-12-17",
-"plocha_cpp": null
+"plocha_cpp": 83.8
 },
 {
 "projekt": "Petruškova",
@@ -622,12 +622,12 @@
 "patro": 4,
 "dispozice": "1+kk",
 "dispozice_web": "1+kk PLUS",
-"plocha": null,
+"plocha": 39.6,
 "venkovni": null,
 "stav": "prodáno",
 "cena": null,
 "prvni_vyskyt": "2026-12-17",
-"plocha_cpp": null
+"plocha_cpp": 39.6
 },
 {
 "projekt": "Petruškova",
@@ -636,12 +636,12 @@
 "patro": 4,
 "dispozice": "2+kk",
 "dispozice_web": "2+kk",
-"plocha": null,
+"plocha": 51.3,
 "venkovni": null,
 "stav": "prodáno",
 "cena": null,
 "prvni_vyskyt": "2026-12-17",
-"plocha_cpp": null
+"plocha_cpp": 51.3
 },
 {
 "projekt": "Petruškova",
@@ -650,12 +650,12 @@
 "patro": 4,
 "dispozice": "2+kk",
 "dispozice_web": "2+kk",
-"plocha": null,
+"plocha": 45.0,
 "venkovni": null,
 "stav": "prodáno",
 "cena": null,
 "prvni_vyskyt": "2026-12-17",
-"plocha_cpp": null
+"plocha_cpp": 45.0
 },
 {
 "projekt": "Petruškova",
@@ -664,12 +664,12 @@
 "patro": 4,
 "dispozice": "2+kk",
 "dispozice_web": "2+kk",
-"plocha": null,
+"plocha": 52.8,
 "venkovni": null,
 "stav": "prodáno",
 "cena": null,
 "prvni_vyskyt": "2026-12-17",
-"plocha_cpp": null
+"plocha_cpp": 52.8
 },
 {
 "projekt": "Petruškova",
@@ -678,12 +678,12 @@
 "patro": 4,
 "dispozice": "1+kk",
 "dispozice_web": "1+kk",
-"plocha": null,
+"plocha": 35.1,
 "venkovni": null,
 "stav": "prodáno",
 "cena": null,
 "prvni_vyskyt": "2026-12-17",
-"plocha_cpp": null
+"plocha_cpp": 35.1
 },
 {
 "projekt": "Petruškova",
@@ -5179,7 +5179,7 @@
 "dispozice": "2+kk",
 "dispozice_web": "2+kk",
 "plocha": 55.3,
-"venkovni": "zahrada 63,1 m²",
+"venkovni": "balkon 12,4 m²; zahrada 63,1 m²",
 "stav": "volný",
 "cena": 5545000.0,
 "prvni_vyskyt": "2026-12-17",
@@ -5194,7 +5194,7 @@
 "dispozice": "2+kk",
 "dispozice_web": "2+kk",
 "plocha": 56.8,
-"venkovni": "zahrada 62,7 m²",
+"venkovni": "balkon 12,5 m²; zahrada 62,7 m²",
 "stav": "volný",
 "cena": 5946000.0,
 "prvni_vyskyt": "2026-12-17",
@@ -5209,7 +5209,7 @@
 "dispozice": "2+kk",
 "dispozice_web": "2+kk",
 "plocha": 64.7,
-"venkovni": "zahrada 148,3 m²",
+"venkovni": "balkon 32,3 m²; zahrada 148,3 m²",
 "stav": "volný",
 "cena": 7549000.0,
 "prvni_vyskyt": "2026-12-17",
@@ -5224,7 +5224,7 @@
 "dispozice": "2+kk",
 "dispozice_web": "2+kk",
 "plocha": 64.5,
-"venkovni": "zahrada 168,7 m²",
+"venkovni": "balkon 32,3 m²; zahrada 168,7 m²",
 "stav": "volný",
 "cena": 7993000.0,
 "prvni_vyskyt": "2026-12-17",
@@ -5239,7 +5239,7 @@
 "dispozice": "2+kk",
 "dispozice_web": "2+kk",
 "plocha": 57.8,
-"venkovni": "zahrada 96,2 m²",
+"venkovni": "balkon 12,3 m²; zahrada 96,2 m²",
 "stav": "volný",
 "cena": 6935000.0,
 "prvni_vyskyt": "2026-12-17",
@@ -5254,7 +5254,7 @@
 "dispozice": "2+kk",
 "dispozice_web": "2+kk",
 "plocha": 53.7,
-"venkovni": "zahrada 98,6 m²",
+"venkovni": "balkon 12,3 m²; zahrada 98,6 m²",
 "stav": "rezervace",
 "cena": 6423000.0,
 "prvni_vyskyt": "2026-12-17",
@@ -5269,7 +5269,7 @@
 "dispozice": "2+kk",
 "dispozice_web": "2+kk",
 "plocha": 55.3,
-"venkovni": null,
+"venkovni": "balkon 12,4 m²",
 "stav": "rezervace",
 "cena": 5886000.0,
 "prvni_vyskyt": "2026-12-17",
@@ -5284,7 +5284,7 @@
 "dispozice": "2+kk",
 "dispozice_web": "2+kk",
 "plocha": 56.8,
-"venkovni": null,
+"venkovni": "balkon 12,5 m²",
 "stav": "rezervace",
 "cena": 6293000.0,
 "prvni_vyskyt": "2026-12-17",
@@ -5299,7 +5299,7 @@
 "dispozice": "2+kk",
 "dispozice_web": "2+kk",
 "plocha": 64.7,
-"venkovni": null,
+"venkovni": "balkon 32,3 m²",
 "stav": "volný",
 "cena": 7483000.0,
 "prvni_vyskyt": "2026-12-17",
@@ -5314,7 +5314,7 @@
 "dispozice": "2+kk",
 "dispozice_web": "2+kk",
 "plocha": 64.5,
-"venkovni": null,
+"venkovni": "balkon 32,3 m²",
 "stav": "volný",
 "cena": 7858000.0,
 "prvni_vyskyt": "2026-12-17",
@@ -5329,7 +5329,7 @@
 "dispozice": "2+kk",
 "dispozice_web": "2+kk",
 "plocha": 57.8,
-"venkovni": null,
+"venkovni": "balkon 12,3 m²",
 "stav": "volný",
 "cena": 6854000.0,
 "prvni_vyskyt": "2026-12-17",
@@ -5344,7 +5344,7 @@
 "dispozice": "2+kk",
 "dispozice_web": "2+kk",
 "plocha": 61.3,
-"venkovni": null,
+"venkovni": "balkon 12,4 m²",
 "stav": "volný",
 "cena": 7293000.0,
 "prvni_vyskyt": "2026-12-17",
@@ -5359,7 +5359,7 @@
 "dispozice": "2+kk",
 "dispozice_web": "2+kk",
 "plocha": 55.3,
-"venkovni": null,
+"venkovni": "balkon 12,4 m²",
 "stav": "rezervace",
 "cena": 6286000.0,
 "prvni_vyskyt": "2026-12-17",
@@ -5374,7 +5374,7 @@
 "dispozice": "2+kk",
 "dispozice_web": "2+kk",
 "plocha": 56.8,
-"venkovni": null,
+"venkovni": "balkon 12,5 m²",
 "stav": "rezervace",
 "cena": 6693000.0,
 "prvni_vyskyt": "2026-12-17",
@@ -5389,7 +5389,7 @@
 "dispozice": "2+kk",
 "dispozice_web": "2+kk",
 "plocha": 64.7,
-"venkovni": null,
+"venkovni": "balkon 32,3 m²",
 "stav": "volný",
 "cena": 7883000.0,
 "prvni_vyskyt": "2026-12-17",
@@ -5404,7 +5404,7 @@
 "dispozice": "2+kk",
 "dispozice_web": "2+kk",
 "plocha": 64.5,
-"venkovni": null,
+"venkovni": "balkon 32,3 m²",
 "stav": "rezervace",
 "cena": 8358000.0,
 "prvni_vyskyt": "2026-12-17",
@@ -5419,7 +5419,7 @@
 "dispozice": "2+kk",
 "dispozice_web": "2+kk",
 "plocha": 57.8,
-"venkovni": null,
+"venkovni": "balkon 12,3 m²",
 "stav": "volný",
 "cena": 7354000.0,
 "prvni_vyskyt": "2026-12-17",
@@ -5434,7 +5434,7 @@
 "dispozice": "2+kk",
 "dispozice_web": "2+kk",
 "plocha": 61.3,
-"venkovni": null,
+"venkovni": "balkon 12,4 m²",
 "stav": "rezervace",
 "cena": 7793000.0,
 "prvni_vyskyt": "2026-12-17",
@@ -5449,7 +5449,7 @@
 "dispozice": "2+kk",
 "dispozice_web": "2+kk",
 "plocha": 55.3,
-"venkovni": null,
+"venkovni": "balkon 12,4 m²",
 "stav": "volný",
 "cena": 6786000.0,
 "prvni_vyskyt": "2026-12-17",
@@ -5464,7 +5464,7 @@
 "dispozice": "2+kk",
 "dispozice_web": "2+kk",
 "plocha": 56.8,
-"venkovni": null,
+"venkovni": "balkon 12,5 m²",
 "stav": "volný",
 "cena": 7193000.0,
 "prvni_vyskyt": "2026-12-17",
@@ -5479,7 +5479,7 @@
 "dispozice": "2+kk",
 "dispozice_web": "2+kk",
 "plocha": 64.7,
-"venkovni": null,
+"venkovni": "balkon 32,3 m²",
 "stav": "volný",
 "cena": 8383000.0,
 "prvni_vyskyt": "2026-12-17",
@@ -5494,7 +5494,7 @@
 "dispozice": "2+kk",
 "dispozice_web": "2+kk",
 "plocha": 64.5,
-"venkovni": null,
+"venkovni": "balkon 32,3 m²",
 "stav": "rezervace",
 "cena": 8958000.0,
 "prvni_vyskyt": "2026-12-17",
@@ -5509,7 +5509,7 @@
 "dispozice": "2+kk",
 "dispozice_web": "2+kk",
 "plocha": 57.8,
-"venkovni": null,
+"venkovni": "balkon 12,3 m²",
 "stav": "rezervace",
 "cena": 7954000.0,
 "prvni_vyskyt": "2026-12-17",
@@ -5524,7 +5524,7 @@
 "dispozice": "2+kk",
 "dispozice_web": "2+kk",
 "plocha": 61.3,
-"venkovni": null,
+"venkovni": "balkon 12,4 m²",
 "stav": "rezervace",
 "cena": 8393000.0,
 "prvni_vyskyt": "2026-12-17",
