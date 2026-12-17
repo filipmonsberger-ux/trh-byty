@@ -320,6 +320,7 @@ PROJEKTY = [
         {**TAB_STD, "venku": ["lodžie/terasa"], "lodzie": ["__x"], "zahrada": ["__x"]})),
     ("Nová Výstavní", False, "HPP", lambda p: parse_offerrow(p, "https://www.novavystavni.cz/nabidka/")),
     ("Rezidence Stodolní", False, "HPP", lambda p: parse_stodolni(p, "https://rezidencestodolni.cz/page-data/nabidka-bytu/page-data.json")),
+    ("MEET Středoškolská", False, "ČPP", lambda p: parse_stodolni(p, "https://meet-stredoskolska.cz/page-data/nabidka-bytu/page-data.json")),  # stejná šablona jako Stodolní
     ("Rezidence Biskupská", False, "ČPP", lambda p: parse_biskupska(p, "https://biskupska.cz/vybrat-byt/")),
     ("Nová Polom", False, "HPP", lambda p: parse_tabulka(p, "https://www.novapolom.cz/prehled-vsech-bytu/", TAB_STD)),
     ("Rezidence Foerstrova", False, "HPP", lambda p: parse_tabulka(
