@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Trh bytů – srovnání projektů</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="theme-color" content="#1f3a5f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="robots" content="noindex">
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1d2430;--mut:#6b7380;--line:#e3e6eb;--acc:#1f3a5f;--acc2:#2f6fb5;--pos:#1a7f4b;--neg:#b42318;--own:#fff6e0}
+@media (prefers-color-scheme:dark){:root{--bg:#12161c;--card:#1b2028;--ink:#e7eaf0;--mut:#9aa3b2;--line:#2b323d;--acc:#9cc2f0;--acc2:#6fa8e8;--pos:#5fd39a;--neg:#ff8a80;--own:#2e2a1d}}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:env(safe-area-inset-bottom)}
+header{position:sticky;top:0;z-index:5;background:var(--acc);color:#fff;padding:10px 14px calc(0px);padding-top:calc(10px + env(safe-area-inset-top))}
+@media (prefers-color-scheme:dark){header{background:#1b2a3d}}
+header h1{margin:0;font-size:16px;font-weight:600}
+header .sub{font-size:12px;opacity:.8}
+nav{display:flex;gap:2px;overflow-x:auto;margin:8px -14px 0;padding:0 10px;scrollbar-width:none}
+nav button{flex:none;background:none;border:0;color:#fff;opacity:.75;padding:8px 10px;font:inherit;border-bottom:3px solid transparent;cursor:pointer}
+nav button.on{opacity:1;border-bottom-color:#fff;font-weight:600}
+main{padding:12px;max-width:1200px;margin:0 auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:12px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+.bar label{font-size:12px;color:var(--mut);display:flex;flex-direction:column;gap:2px}
+select,input{font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th{font-size:12px;color:var(--mut);font-weight:600;position:sticky;top:0;background:var(--card)}
+th:first-child,td:first-child{text-align:left;position:sticky;left:0;background:var(--card);z-index:1}
+tr.own td{background:var(--own)}
+tr.tot td{font-weight:600;border-top:2px solid var(--line)}
+th.s{cursor:pointer}
+.pos{color:var(--pos)}.neg{color:var(--neg)}.mut{color:var(--mut)}
+.tag{display:inline-block;font-size:11px;padding:1px 6px;border-radius:10px;border:1px solid var(--line);color:var(--mut);margin-left:4px}
+.tag.err{border-color:var(--neg);color:var(--neg)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin-bottom:12px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px}
+.kpi b{display:block;font-size:20px}.kpi span{font-size:12px;color:var(--mut)}
+.note{font-size:12px;color:var(--mut);margin-top:8px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:12px;margin-top:6px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+.legend span{cursor:pointer}.legend span.off{opacity:.35}
+svg text{fill:var(--mut);font-size:11px}
+input.m{width:90px;text-align:right}
+</style>
+</head>
+<body>
+<header>
+  <h1>Trh bytů – srovnání projektů</h1>
+  <div class="sub" id="sub">Načítám data…</div>
+  <nav id="nav"></nav>
+</header>
+<main id="app"></main>
+<script>
+const DISP=["1+kk","1,5+kk","2+kk","3+kk","4+kk","5+kk","Ostatní"];
+const BARVY=["#2f6fb5","#e07b00","#1a7f4b","#b42318","#7a4fb5","#00838f","#8d6e63","#c2185b","#558b2f","#5c6bc0","#f9a825","#455a64"];
+const S={units:[],projekty:[],hist:[],run:{},zmeny:[],tab:ls("tab")||"prehled",ref:ls("ref")||"Petruškova"};
+function ls(k,v){try{if(v===undefined)return localStorage.getItem("tb_"+k);localStorage.setItem("tb_"+k,v)}catch(e){return null}}
+const fmt=(v,d=0)=>v==null||isNaN(v)?"–":v.toLocaleString("cs-CZ",{minimumFractionDigits:d,maximumFractionDigits:d});
+const mil=v=>v==null?"–":fmt(v/1e6,2)+" mil.";
+const pct=v=>v==null||isNaN(v)?"–":fmt(v*100,0)+" %";
+const sgn=(v,f=fmt)=>v==null||isNaN(v)?"–":`<span class="${v>0?"pos":v<0?"neg":""}">${v>0?"+":""}${f(v)}</span>`;
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const area=u=>u.plocha_cpp||u.plocha;
+
+async function load(){
+  const g=async(f,t)=>{try{const r=await fetch("data/"+f+"?v="+Date.now());if(!r.ok)throw 0;return t?r.text():r.json()}catch(e){return null}};
+  const [u,h,r,z]=await Promise.all([g("units.json"),g("history.json"),g("last_run.json"),g("changes.csv",1)]);
+  if(!u){document.getElementById("sub").textContent="Data zatím nejsou k dispozici – první sběr ještě neproběhl.";S.hist=(h||{}).snapshots||[];render();return}
+  S.units=u.units;S.projekty=u.projekty;S.datum=u.datum;S.hist=(h||{}).snapshots||[];S.run=(r||{}).projekty||{};
+  S.zmeny=(z||"").trim().split("\n").slice(1).map(l=>l.split(";")).filter(x=>x.length>=7).reverse();
+  if(!S.projekty.find(p=>p.nazev===S.ref))S.ref=(S.projekty.find(p=>p.vlastni)||{}).nazev;
+  const chyb=Object.values(S.run).filter(x=>!x.ok).length;
+  document.getElementById("sub").innerHTML=`Data k ${new Date(S.datum).toLocaleDateString("cs-CZ")} · ${S.projekty.length} projektů · ${S.units.length} jednotek`+(chyb?` · <b>${chyb} web(y) se nepodařilo načíst</b>`:"");
+  render();
+}
+
+/* ---------- výpočty podle listu Analýza ---------- */
+function stats(units){
+  const r={pocet:0,prodano:0,volne:0,aAll:0,nAll:0,aVol:0,nVol:0,cena:0,aCena:0,nCena:0};
+  for(const u of units){const a=area(u);r.pocet++;if(a){r.aAll+=a;r.nAll++}
+    if(u.stav==="volný"){r.volne++;if(a){r.aVol+=a;r.nVol++}if(u.cena&&a){r.cena+=u.cena;r.aCena+=a;r.nCena++}}else r.prodano++}
+  r.czkm2=r.aCena?r.cena/r.aCena:null;r.czkbyt=r.nCena?r.cena/r.nCena:null;r.m2vol=r.nVol?r.aVol/r.nVol:null;r.m2all=r.nAll?r.aAll/r.nAll:null;
+  r.pctProd=r.pocet?r.prodano/r.pocet:null;return r}
+const byP=p=>S.units.filter(u=>u.projekt===p);
+const byPD=(p,d)=>S.units.filter(u=>u.projekt===p&&u.dispozice===d);
+const ext=()=>S.units.filter(u=>!(S.projekty.find(p=>p.nazev===u.projekt)||{}).vlastni);
+function snapTot(v){ // celkové hodnoty projektu ze snímku historie
+  if(v.celkem)return v.celkem;
+  let pocet=0,prodano=0,c=0,a=0,vol=0;for(const d of Object.values(v)){pocet+=d.pocet;prodano+=d.prodano;vol+=d.volne;c+=d.cena_volne;a+=d.plocha_volne_s_cenou}
+  return{pocet,prodano,volne:vol,czk_m2:a?c/a:null}}
+
+/* ---------- pohledy ---------- */
+const TABS={prehled:"Přehled",dispozice:"Dispozice",vyvoj:"Vývoj",byty:"Byty",zmeny:"Změny",model:"Model ceníku",info:"Info"};
+function nav(){document.getElementById("nav").innerHTML=Object.entries(TABS).map(([k,v])=>`<button class="${k===S.tab?"on":""}" onclick="S.tab='${k}';ls('tab','${k}');render()">${v}</button>`).join("")}
+function refSel(){const own=S.projekty.filter(p=>p.vlastni);return `<label>Reference<select onchange="S.ref=this.value;ls('ref',this.value);render()">${own.map(p=>`<option ${p.nazev===S.ref?"selected":""}>${esc(p.nazev)}</option>`).join("")}</select></label>`}
+function pName(p){const m=S.projekty.find(x=>x.nazev===p)||{};const r=S.run[p]||{};
+  return esc(p)+(m.typ_plochy&&m.typ_plochy!=="?"?`<span class="tag" title="plocha uvedená na webu">${m.typ_plochy}</span>`:"")+(m.rucni?`<span class="tag" title="nemá veřejný ceník">ruční ${new Date(m.rucni).toLocaleDateString("cs-CZ")}</span>`:"")+(r.ok===false?`<span class="tag err" title="${esc(r.chyba)}">web nenačten</span>`:"")}
+
+function vPrehled(){
+  const ref=stats(byP(S.ref));const rows=S.projekty.map(p=>({p:p.nazev,own:p.vlastni,s:stats(byP(p.nazev))}));
+  const e=stats(ext());
+  const k=`<div class="kpis"><div class="kpi"><span>${esc(S.ref)} – Ø Kč/m² volné</span><b>${fmt(ref.czkm2)}</b></div>
+   <div class="kpi"><span>Konkurence – Ø Kč/m² volné</span><b>${fmt(e.czkm2)}</b></div>
+   <div class="kpi"><span>Rozdíl reference proti trhu</span><b>${sgn(ref.czkm2-e.czkm2)}</b></div>
+   <div class="kpi"><span>Volné byty konkurence</span><b>${fmt(e.volne)}</b></div></div>`;
+  const tr=r=>`<tr class="${r.own?"own":""}"><td>${pName(r.p)}</td><td>${fmt(r.s.pocet)}</td><td>${fmt(r.s.prodano)}</td><td>${pct(r.s.pctProd)}</td><td>${fmt(r.s.volne)}</td><td>${fmt(r.s.czkm2)}</td><td>${r.p===S.ref?"":sgn(r.s.czkm2-ref.czkm2)}</td><td>${fmt(r.s.m2vol,1)}</td><td>${mil(r.s.czkbyt)}</td></tr>`;
+  return `<div class="bar">${refSel()}</div>${k}<div class="card tw"><table><thead><tr><th>Projekt</th><th>Bytů</th><th>Prodáno</th><th>%</th><th>Volné</th><th>Kč/m² volné</th><th>Δ proti ref.</th><th>m²/byt volné</th><th>Kč/byt volné</th></tr></thead><tbody>${rows.map(tr).join("")}
+  <tr class="tot"><td>CELKEM externí</td><td>${fmt(e.pocet)}</td><td>${fmt(e.prodano)}</td><td>${pct(e.pctProd)}</td><td>${fmt(e.volne)}</td><td>${fmt(e.czkm2)}</td><td>${sgn(e.czkm2-ref.czkm2)}</td><td>${fmt(e.m2vol,1)}</td><td>${mil(e.czkbyt)}</td></tr></tbody></table>
+  <div class="note">„Prodáno“ = vše, co není volné (včetně rezervací), stejně jako v Excelu. Kč/m² se počítá z ČPP, kde je známá, jinak z plochy uvedené na webu (štítek u projektu). Ceny s DPH podle webu.</div></div>`}
+
+const METR={czkm2:["Kč/m² (volné)",s=>s.czkm2,fmt],czkbyt:["Kč/byt (volné)",s=>s.czkbyt,mil],m2vol:["m²/byt (volné)",s=>s.m2vol,v=>fmt(v,1)],m2all:["m²/byt (všechny)",s=>s.m2all,v=>fmt(v,1)],
+ pocet:["Počet bytů",s=>s.pocet,fmt],mix:["Podíl dispozice v projektu",(s,t)=>t.pocet?s.pocet/t.pocet:null,pct],volne:["Počet volných",s=>s.volne,fmt],
+ mixvol:["Podíl dispozice ve volných",(s,t)=>t.volne?s.volne/t.volne:null,pct],prodano:["Prodáno (ks)",s=>s.prodano,fmt],mixprod:["Podíl dispozice na prodejích",(s,t)=>t.prodano?s.prodano/t.prodano:null,pct]};
+function vDispozice(){
+  const m=ls("metr")||"czkm2",diff=ls("diff")==="1";const [nm,f,fm]=METR[m];
+  const val=(units,tot)=>f(stats(units),tot);
+  const refT=stats(byP(S.ref));const refV=d=>d==="tot"?val(byP(S.ref),refT):val(byPD(S.ref,d),refT);
+  const cell=(v,d)=>{if(!diff)return fm(v);if(v==null)return "–";const r=refV(d);return r==null?"–":sgn(v-r,fm)};
+  const row=(name,units,own,isRef)=>{const t=stats(units);return `<tr class="${own?"own":""}"><td>${name}</td>${DISP.map(d=>`<td>${diff&&isRef?fm(val(units.filter(u=>u.dispozice===d),t)):cell(val(units.filter(u=>u.dispozice===d),t),d)}</td>`).join("")}<td>${diff&&isRef?fm(val(units,t)):cell(val(units,t),"tot")}</td></tr>`};
+  return `<div class="bar"><label>Ukazatel<select onchange="ls('metr',this.value);render()">${Object.entries(METR).map(([k,v])=>`<option value="${k}" ${k===m?"selected":""}>${v[0]}</option>`).join("")}</select></label>
+  <label>Zobrazení<select onchange="ls('diff',this.value);render()"><option value="0">hodnoty</option><option value="1" ${diff?"selected":""}>rozdíl proti referenci</option></select></label>${refSel()}</div>
+  <div class="card tw"><table><thead><tr><th>${nm}</th>${DISP.map(d=>`<th>${d}</th>`).join("")}<th>CELKEM</th></tr></thead><tbody>
+  ${S.projekty.map(p=>row(pName(p.nazev),byP(p.nazev),p.vlastni,p.nazev===S.ref)).join("")}${row("<b>CELKEM externí</b>",ext(),false,false).replace("<tr ","<tr ").replace('class=""','class="tot"')}</tbody></table>
+  <div class="note">${diff?"Rozdíl = projekt − "+esc(S.ref)+" (řádek reference ukazuje její hodnoty).":"Hodnoty počítané z aktuálního stavu webů."}</div></div>`}
+
+function vVyvoj(){
+  const snaps=S.hist;if(!snaps.length)return `<div class="card">Historie zatím není k dispozici.</div>`;
+  const met=ls("vmet")||"czk_m2";
+  const names=[...new Set(snaps.flatMap(s=>Object.keys(s.projekty)))];const off=new Set(JSON.parse(ls("voff")||"[]"));
+  const series=names.map((n,i)=>({n,c:BARVY[i%BARVY.length],pts:snaps.map(s=>{const v=s.projekty[n];if(!v)return null;const t=snapTot(v);
+    const y=met==="czk_m2"?t.czk_m2:met==="prodano"?t.prodano:met==="pct"?(t.pocet&&t.prodano!=null?t.prodano/t.pocet*100:null):(t.pocet!=null&&t.prodano!=null?t.pocet-t.prodano:null);
+    return y==null?null:{x:new Date(s.datum).getTime(),y}}).filter(Boolean)}));
+  const vis=series.filter(s=>!off.has(s.n)&&s.pts.length);
+  const W=900,H=320,P={l:58,r:34,t:12,b:28};const xs=vis.flatMap(s=>s.pts.map(p=>p.x)),ys=vis.flatMap(s=>s.pts.map(p=>p.y));
+  let svg="";if(xs.length){let x0=Math.min(...xs),x1=Math.max(...xs);if(x0===x1){x0-=864e5;x1+=864e5}let y0=Math.min(...ys),y1=Math.max(...ys);const pad=(y1-y0)*.08||1;y0-=pad;y1+=pad;
+    const X=x=>P.l+(x-x0)/(x1-x0)*(W-P.l-P.r),Y=y=>H-P.b-(y-y0)/(y1-y0)*(H-P.t-P.b);let g="";
+    for(let i=0;i<=4;i++){const v=y0+(y1-y0)*i/4;g+=`<line x1="${P.l}" x2="${W-P.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${P.l-6}" y="${Y(v)+4}" text-anchor="end">${fmt(v)}</text>`}
+    const ds=[...new Set(xs)].sort((a,b)=>a-b);const step=Math.ceil(ds.length/7);ds.forEach((d,i)=>{if(i%step===0||i===ds.length-1)g+=`<text x="${X(d)}" y="${H-8}" text-anchor="middle">${new Date(d).toLocaleDateString("cs-CZ",{day:"numeric",month:"numeric",year:"2-digit"})}</text>`});
+    for(const s of vis){g+=`<polyline fill="none" stroke="${s.c}" stroke-width="${s.n===S.ref?3:1.8}" points="${s.pts.map(p=>X(p.x)+","+Y(p.y)).join(" ")}"/>`+s.pts.map(p=>`<circle cx="${X(p.x)}" cy="${Y(p.y)}" r="2.5" fill="${s.c}"><title>${esc(s.n)}: ${fmt(p.y)}</title></circle>`).join("")}
+    svg=`<svg viewBox="0 0 ${W} ${H}" width="100%" role="img">${g}</svg>`}
+  const leg=`<div class="legend">${series.map(s=>`<span class="${off.has(s.n)?"off":""}" onclick="tog('${esc(s.n)}')"><i style="background:${s.c}"></i>${esc(s.n)}</span>`).join("")}</div>`;
+  // porovnání dvou termínů
+  const dates=snaps.map(s=>s.datum);const a=ls("da")&&dates.includes(ls("da"))?ls("da"):dates[0],b=ls("db")&&dates.includes(ls("db"))?ls("db"):dates[dates.length-1];
+  const sa=snaps.find(s=>s.datum===a),sb=snaps.find(s=>s.datum===b);
+  const opt=v=>dates.map(d=>`<option ${d===v?"selected":""} value="${d}">${new Date(d).toLocaleDateString("cs-CZ")} ${snaps.find(s=>s.datum===d).zdroj==="excel"?"(Excel)":""}</option>`).join("");
+  const rows=names.map(n=>{const A=sa.projekty[n]&&snapTot(sa.projekty[n]),B=sb.projekty[n]&&snapTot(sb.projekty[n]);
+    const dp=A&&B&&A.prodano!=null&&B.prodano!=null?B.prodano-A.prodano:null,dc=A&&B&&A.czk_m2&&B.czk_m2?B.czk_m2-A.czk_m2:null;
+    return `<tr class="${(S.projekty.find(p=>p.nazev===n)||{}).vlastni?"own":""}"><td>${esc(n)}</td><td>${fmt(A&&A.prodano)}</td><td>${fmt(B&&B.prodano)}</td><td>${sgn(dp)}</td><td>${B&&B.pocet&&dp!=null?pct(dp/B.pocet):"–"}</td><td>${fmt(A&&A.czk_m2)}</td><td>${fmt(B&&B.czk_m2)}</td><td>${sgn(dc)}</td><td>${dc!=null?sgn(dc/A.czk_m2*100,v=>fmt(v,1)+" %"):"–"}</td></tr>`}).join("");
+  return `<div class="bar"><label>Ukazatel<select onchange="ls('vmet',this.value);render()">${[["czk_m2","Kč/m² volné"],["prodano","Prodáno (ks)"],["pct","Prodáno %"],["volne","Volné (ks)"]].map(([k,v])=>`<option value="${k}" ${k===met?"selected":""}>${v}</option>`).join("")}</select></label></div>
+  <div class="card">${svg}${leg}<div class="note">Kliknutím na název projektu ho skryješ/zobrazíš. Body z Excelu: 12. 2., 30. 4., 10. 7., 4. 10. a 31. 10. 2026, dál denně z webů.</div></div>
+  <div class="card tw"><div class="bar"><label>Od<select onchange="ls('da',this.value);render()">${opt(a)}</select></label><label>Do<select onchange="ls('db',this.value);render()">${opt(b)}</select></label></div>
+  <table><thead><tr><th>Projekt</th><th>Prodáno od</th><th>Prodáno do</th><th>Prodáno za období</th><th>% z bytů</th><th>Kč/m² od</th><th>Kč/m² do</th><th>Rozdíl</th><th>%</th></tr></thead><tbody>${rows}</tbody></table></div>`}
+function tog(n){const o=new Set(JSON.parse(ls("voff")||"[]"));o.has(n)?o.delete(n):o.add(n);ls("voff",JSON.stringify([...o]));render()}
+
+function vByty(){
+  const fp=ls("fp")||"",fd=ls("fd")||"",fs=ls("fs")||"volný",so=ls("so")||"czkm2";
+  let L=S.units.filter(u=>(!fp||u.projekt===fp)&&(!fd||u.dispozice===fd)&&(!fs||u.stav===fs)).map(u=>({...u,a:area(u),czkm2:u.cena&&area(u)?u.cena/area(u):null}));
+  const key={czkm2:u=>u.czkm2,cena:u=>u.cena,a:u=>u.a,projekt:u=>u.projekt};L.sort((x,y)=>{const a=key[so](x),b=key[so](y);if(a==null)return 1;if(b==null)return -1;return typeof a==="string"?a.localeCompare(b):a-b});
+  const sel=(k,v,opts,lab)=>`<label>${lab}<select onchange="ls('${k}',this.value);render()"><option value="">vše</option>${opts.map(o=>`<option ${o===v?"selected":""}>${esc(o)}</option>`).join("")}</select></label>`;
+  return `<div class="bar">${sel("fp",fp,S.projekty.map(p=>p.nazev),"Projekt")}${sel("fd",fd,DISP,"Dispozice")}${sel("fs",fs,["volný","rezervace","prodáno"],"Stav")}
+  <label>Řadit<select onchange="ls('so',this.value);render()">${[["czkm2","Kč/m²"],["cena","Cena"],["a","Plocha"],["projekt","Projekt"]].map(([k,v])=>`<option value="${k}" ${k===so?"selected":""}>${v}</option>`).join("")}</select></label></div>
+  <div class="card tw"><table><thead><tr><th>Projekt / byt</th><th>Dispozice</th><th>ČPP / plocha m²</th><th>Venkovní</th><th>Stav</th><th>Cena</th><th>Kč/m²</th></tr></thead><tbody>
+  ${L.slice(0,400).map(u=>`<tr class="${(S.projekty.find(p=>p.nazev===u.projekt)||{}).vlastni?"own":""}"><td>${esc(u.projekt)} <span class="mut">${esc(u.kod)}</span></td><td>${esc(u.dispozice_web||u.dispozice)}</td><td>${fmt(u.a,1)}${u.plocha_cpp&&u.plocha&&u.plocha_cpp!==u.plocha?` <span class="mut">/ ${fmt(u.plocha,1)}</span>`:""}</td><td style="white-space:normal;max-width:220px;text-align:left" class="mut">${esc(u.venkovni||"")}</td><td>${esc(u.stav)}</td><td>${u.cena?fmt(u.cena):u.posledni_cena?`<span class="mut" title="poslední známá cena">${fmt(u.posledni_cena)}</span>`:"–"}</td><td>${fmt(u.czkm2)}</td></tr>`).join("")}</tbody></table>
+  <div class="note">${L.length} jednotek${L.length>400?" (zobrazeno prvních 400)":""}. U prodaných bytů je šedě poslední cena, kterou web uváděl.</div></div>`}
+
+function vZmeny(){
+  const fp=ls("zp")||"";const L=S.zmeny.filter(z=>!fp||z[1]===fp).slice(0,300);
+  return `<div class="bar"><label>Projekt<select onchange="ls('zp',this.value);render()"><option value="">vše</option>${S.projekty.map(p=>`<option ${p.nazev===fp?"selected":""}>${esc(p.nazev)}</option>`).join("")}</select></label></div>
+  <div class="card tw">${L.length?`<table><thead><tr><th>Datum</th><th>Projekt</th><th>Byt</th><th>Dispozice</th><th>Změna</th><th>Původně</th><th>Nově</th></tr></thead><tbody>${L.map(z=>`<tr><td>${new Date(z[0]).toLocaleDateString("cs-CZ")}</td><td style="text-align:left">${esc(z[1])}</td><td>${esc(z[2])}</td><td>${esc(z[3])}</td><td>${esc(z[4])}</td><td>${z[4]==="cena"?fmt(+z[5]):esc(z[5])}</td><td>${z[4]==="cena"?fmt(+z[6])+" "+sgn(z[6]-z[5]):esc(z[6])}</td></tr>`).join("")}</tbody></table>`:"Zatím žádné změny – objeví se od druhého dne sběru."}</div>`}
+
+function vModel(){
+  const k="model_"+S.ref;let M={};try{M=JSON.parse(ls(k)||"{}")}catch(e){}
+  const tot=stats(byP(S.ref));let sDnes=0,sModel=0,sV=0;
+  const rows=DISP.map(d=>{const s=stats(byPD(S.ref,d));if(!s.pocet)return "";const m=+M[d]||null;
+    const dnesByt=s.czkbyt,modelByt=m&&s.m2vol?m*s.m2vol:null,rozdByt=modelByt!=null&&dnesByt!=null?modelByt-dnesByt:null,vynos=rozdByt!=null?rozdByt*s.nCena:null;
+    if(vynos!=null)sV+=vynos;
+    return `<tr><td>${d}</td><td>${fmt(s.nCena)}</td><td>${fmt(s.m2vol,1)}</td><td>${fmt(s.czkm2)}</td><td><input class="m" inputmode="numeric" value="${m||""}" placeholder="${s.czkm2?Math.round(s.czkm2/1000)*1000:""}" onchange="setM('${d}',this.value)"></td><td>${m&&s.czkm2?sgn(m-s.czkm2):"–"}</td><td>${mil(dnesByt)}</td><td>${mil(modelByt)}</td><td>${sgn(rozdByt)}</td><td>${sgn(vynos)}</td></tr>`}).join("");
+  return `<div class="bar">${refSel()}</div><div class="card tw"><table><thead><tr><th>Dispozice</th><th>Volných s cenou</th><th>Ø m²</th><th>DNES Kč/m²</th><th>MODEL Kč/m²</th><th>Rozdíl Kč/m²</th><th>DNES Kč/byt</th><th>MODEL Kč/byt</th><th>Rozdíl Kč/byt</th><th>Rozdíl výnos</th></tr></thead><tbody>${rows}
+  <tr class="tot"><td>CELKEM</td><td>${fmt(tot.nCena)}</td><td>${fmt(tot.m2vol,1)}</td><td>${fmt(tot.czkm2)}</td><td></td><td></td><td>${mil(tot.czkbyt)}</td><td></td><td></td><td>${sgn(sV)}</td></tr></tbody></table>
+  <div class="note">Cílové Kč/m² zadej do sloupce MODEL. Hodnoty se ukládají jen v tomto zařízení (nejsou na webu). Rozdíl výnos = rozdíl Kč/byt × počet volných bytů s cenou, stejně jako v Excelu.</div></div>`}
+function setM(d,v){const k="model_"+S.ref;let M={};try{M=JSON.parse(ls(k)||"{}")}catch(e){}M[d]=+String(v).replace(/\D/g,"")||"";ls(k,JSON.stringify(M));render()}
+
+function vInfo(){
+  return `<div class="card tw"><table><thead><tr><th>Web</th><th>Stav posledního sběru</th><th>Jednotek</th><th>Volných</th></tr></thead><tbody>${Object.entries(S.run).map(([k,v])=>`<tr><td>${esc(k)}</td><td style="text-align:left">${v.ok?(v.rucni_data_k?"ruční data k "+new Date(v.rucni_data_k).toLocaleDateString("cs-CZ"):"OK"):`<span class="neg">chyba: ${esc(v.chyba)}</span> (použita předchozí data)`}</td><td>${fmt(v.jednotek??v.pouzita_stara_data)}</td><td>${fmt(v.volnych)}</td></tr>`).join("")}</tbody></table>
+  <div class="note">Data se stahují automaticky každý den ráno z veřejných ceníků. Projekty označené „ruční“ nemají veřejný ceník a jejich data se nahrávají ručně. Historie do 31. 10. 2026 pochází z Excelu „Analýza trhu ver. 3.3“.</div></div>`}
+
+function render(){nav();const v={prehled:vPrehled,dispozice:vDispozice,vyvoj:vVyvoj,byty:vByty,zmeny:vZmeny,model:vModel,info:vInfo}[S.tab]||vPrehled;
+  document.getElementById("app").innerHTML=S.units.length||S.tab==="vyvoj"?v():`<div class="card">Data zatím nejsou k dispozici.</div>`}
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+load();
+</script>
+</body>
+</html>
