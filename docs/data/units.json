@@ -1,5 +1,5 @@
 {
-"datum": "2026-12-18",
+"datum": "2026-12-19",
 "projekty": [
 {
 "nazev": "Petruškova",
@@ -2060,8 +2060,8 @@
 "dispozice_web": "3+kk",
 "plocha": 91.76,
 "venkovni": "lodžie/terasa/zahrada: ANO / NE / NE",
-"stav": "volný",
-"cena": 9615267.0,
+"stav": "rezervace",
+"cena": null,
 "prvni_vyskyt": "2026-12-17",
 "posledni_cena": 9615267.0,
 "plocha_cpp": 91.76
@@ -12797,8 +12797,8 @@
 "dispozice_web": "1+kk",
 "plocha": 31.88,
 "venkovni": null,
-"stav": "volný",
-"cena": 4651200.0,
+"stav": "prodáno",
+"cena": null,
 "prvni_vyskyt": "2026-12-17",
 "posledni_cena": 4651200.0,
 "plocha_cpp": 29.73
