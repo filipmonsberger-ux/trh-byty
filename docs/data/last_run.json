@@ -1,5 +1,5 @@
 {
- "cas": "2026-12-22T06:06+00:00",
+ "cas": "2026-12-23T06:03+00:00",
  "projekty": {
   "Petruškova": {
    "ok": true,
@@ -17,10 +17,9 @@
    "volnych": 27
   },
   "Nová Výstavní": {
-   "ok": false,
-   "chyba": "HTTPSConnectionPool(host='www.novavystavni.cz', port=443): Max retries exceeded with url: /nabidka/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.novavystavni.cz', port=443) at 0x7f2e25384290>, 'Connection to www.novavystavni.cz timed out. (connect timeout=15)'))",
-   "pouzita_stara_data": 173,
-   "rucni_data_k": "2026-10-31"
+   "ok": true,
+   "jednotek": 173,
+   "volnych": 65
   },
   "Rezidence Stodolní": {
    "ok": true,
@@ -33,10 +32,9 @@
    "volnych": 23
   },
   "Rezidence Biskupská": {
-   "ok": false,
-   "chyba": "HTTPSConnectionPool(host='biskupska.cz', port=443): Max retries exceeded with url: /vybrat-byt/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='biskupska.cz', port=443) at 0x7f2e253aeb10>, 'Connection to biskupska.cz timed out. (connect timeout=15)'))",
-   "pouzita_stara_data": 63,
-   "rucni_data_k": "2026-10-31"
+   "ok": true,
+   "jednotek": 63,
+   "volnych": 18
   },
   "Nová Polom": {
    "ok": false,
