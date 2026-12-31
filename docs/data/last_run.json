@@ -1,5 +1,5 @@
 {
- "cas": "2026-12-30T06:09+00:00",
+ "cas": "2026-12-31T06:10+00:00",
  "projekty": {
   "Petruškova": {
    "ok": true,
@@ -32,10 +32,9 @@
    "volnych": 23
   },
   "Rezidence Biskupská": {
-   "ok": false,
-   "chyba": "HTTPSConnectionPool(host='biskupska.cz', port=443): Max retries exceeded with url: /vybrat-byt/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='biskupska.cz', port=443) at 0x7f3fc3610770>, 'Connection to biskupska.cz timed out. (connect timeout=15)'))",
-   "pouzita_stara_data": 63,
-   "rucni_data_k": "2026-10-31"
+   "ok": true,
+   "jednotek": 63,
+   "volnych": 18
   },
   "Nová Polom": {
    "ok": false,
